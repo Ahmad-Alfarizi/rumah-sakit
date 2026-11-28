@@ -11,6 +11,9 @@
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($doctors as $doctor)
                     <div class="bg-white rounded-lg shadow p-6">
+                        @if ($doctor->photo_path)
+                            <img src="{{ asset('storage/' . $doctor->photo_path) }}" alt="{{ $doctor->name }}" class="w-full h-48 object-cover rounded mb-4">
+                        @endif
                         <h2 class="font-semibold text-lg">{{ $doctor->name }}</h2>
                         <p class="text-sm text-emerald-700">{{ $doctor->specialty }}</p>
                         @if ($doctor->profile)

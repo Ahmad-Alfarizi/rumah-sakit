@@ -39,6 +39,9 @@
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($doctors as $doctor)
                     <div class="bg-white rounded-lg shadow p-6">
+                        @if ($doctor->photo_path)
+                            <img src="{{ asset('storage/' . $doctor->photo_path) }}" alt="{{ $doctor->name }}" class="w-full h-40 object-cover rounded mb-4">
+                        @endif
                         <h3 class="font-semibold text-lg">{{ $doctor->name }}</h3>
                         <p class="text-sm text-emerald-700">{{ $doctor->specialty }}</p>
                     </div>
@@ -55,6 +58,9 @@
             <div class="space-y-4">
                 @foreach ($news as $item)
                     <article class="bg-white rounded-lg shadow p-6">
+                        @if ($item->cover_path)
+                            <img src="{{ asset('storage/' . $item->cover_path) }}" alt="{{ $item->title }}" class="w-full h-40 object-cover rounded mb-4">
+                        @endif
                         <h3 class="font-semibold text-lg">{{ $item->title }}</h3>
                         @if ($item->excerpt)
                             <p class="mt-2 text-sm text-slate-600">{{ $item->excerpt }}</p>

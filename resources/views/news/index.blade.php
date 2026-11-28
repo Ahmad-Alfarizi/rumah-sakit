@@ -11,6 +11,9 @@
             <div class="space-y-4">
                 @foreach ($news as $item)
                     <article class="bg-white rounded-lg shadow p-6">
+                        @if ($item->cover_path)
+                            <img src="{{ asset('storage/' . $item->cover_path) }}" alt="{{ $item->title }}" class="w-full h-48 object-cover rounded mb-4">
+                        @endif
                         <h2 class="font-semibold text-lg">{{ $item->title }}</h2>
                         @if ($item->excerpt)
                             <p class="mt-2 text-sm text-slate-600">{{ $item->excerpt }}</p>

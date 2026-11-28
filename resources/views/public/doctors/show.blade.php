@@ -4,7 +4,11 @@
 <div class="max-w-7xl mx-auto px-4 py-12">
     <div class="grid md:grid-cols-3 gap-8">
         <div class="bg-white rounded-xl p-6 shadow-sm text-center">
-            <div class="w-32 h-32 mx-auto bg-teal-100 rounded-full mb-4 flex items-center justify-center text-teal-600">Foto</div>
+            @if ($doctor->photo_path && file_exists(public_path('storage/' . $doctor->photo_path)))
+                <img src="{{ asset('storage/' . $doctor->photo_path) }}" alt="{{ $doctor->name }}" class="w-32 h-32 mx-auto rounded-full mb-4 object-cover">
+            @else
+                <div class="w-32 h-32 mx-auto bg-teal-100 rounded-full mb-4 flex items-center justify-center text-teal-600">Foto</div>
+            @endif
             <h1 class="text-2xl font-bold">{{ $doctor->name }}</h1>
             <p class="text-teal-700 font-medium">{{ $doctor->specialty }}</p>
             <p class="text-sm text-slate-500">{{ $doctor->polyclinic?->name }}</p>
