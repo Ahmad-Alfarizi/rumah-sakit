@@ -11,8 +11,8 @@
                 <a href="{{ route('polyclinics.index') }}" class="border border-teal-600 text-teal-700 px-6 py-3 rounded-lg font-semibold hover:bg-teal-50">Lihat Pelayanan</a>
             </div>
         </div>
-        @if (file_exists(public_path('storage/hero/rs.png')))
-            <img src="{{ asset('storage/hero/rs.png') }}" alt="Rumah Sakit" class="rounded-2xl h-64 w-full object-cover shadow">
+        @if ($heroPath)
+            <img src="{{ asset('storage/'.$heroPath) }}" alt="{{ $profile->hospital_name ?? 'Rumah Sakit' }}" class="rounded-2xl h-64 w-full object-cover shadow">
         @else
             <div class="bg-teal-200 rounded-2xl h-64 flex items-center justify-center text-teal-700">Foto Rumah Sakit</div>
         @endif
@@ -67,4 +67,22 @@
         @endforeach
     </div>
 </section>
+
+@if ($galleries->isNotEmpty())
+    <section class="max-w-7xl mx-auto px-4 py-12">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold">Galeri</h2>
+            <a href="{{ route('gallery.index') }}" class="text-sm font-medium text-teal-700 hover:underline">Lihat semua</a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            @foreach ($galleries as $g)
+                @if ($g->image_path && file_exists(public_path('storage/' . $g->image_path)))
+                    <img src="{{ asset('storage/' . $g->image_path) }}" alt="{{ $g->title ?? 'Foto' }}" class="rounded-lg aspect-square object-cover w-full">
+                @else
+                    <div class="bg-slate-200 rounded-lg aspect-square flex items-center justify-center text-slate-500 text-sm">{{ $g->title ?? 'Foto' }}</div>
+                @endif
+            @endforeach
+        </div>
+    </section>
+@endif
 @endsection

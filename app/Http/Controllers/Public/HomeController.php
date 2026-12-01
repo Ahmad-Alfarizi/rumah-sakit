@@ -17,8 +17,14 @@ class HomeController extends Controller
         $polyclinics = Polyclinic::orderBy('name')->take(6)->get();
         $doctors = Doctor::where('is_published', true)->with(['specialization', 'polyclinic'])->take(4)->get();
         $articles = Article::published()->latest('published_at')->take(3)->get();
-        $galleries = Gallery::latest()->take(6)->get();
+        $galleries = Gallery::latest()->get();
 
-        return view('public.home', compact('profile', 'polyclinics', 'doctors', 'articles', 'galleries'));
+        $heroPath = file_exists(public_path('storage/hero/rs.png'))
+            ? 'hero/rs.png'
+            : $galleries->first(function (Gallery $gallery) {
+                return $gallery->image_path && file_exists(public_path('storage/'.$gallery->image_path));
+            })?->image_path;
+
+        return view('public.home', compact('profile', 'polyclinics', 'doctors', 'articles', 'galleries', 'heroPath'));
     }
 }
